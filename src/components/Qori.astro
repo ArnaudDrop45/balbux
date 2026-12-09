@@ -70,6 +70,21 @@ const partners = [
   { img: "/images/logo-proandes.webp", alt: "PROAndes" },
   { img: "/images/logo-ayacucho.webp", alt: "Ayacucho" },
 ];
+
+const originPhotos = [
+  { img: "/images/qori-recolte-ayacucho.webp", alt: t("qori.journey.alt.harvest") },
+  {
+    img: "/images/qori-andes-ayacucho.webp",
+    alt: t("qori.journey.alt.andes"),
+    position: "object-[30%_center]",
+  },
+];
+
+const parisPhotos = [
+  { img: "/images/qori-paris-tour-eiffel.webp", alt: t("qori.journey.alt.eiffel") },
+  { img: "/images/qori-paris-notre-dame.webp", alt: t("qori.journey.alt.notredame") },
+  { img: "/images/qori-paris-arc-triomphe.webp", alt: t("qori.journey.alt.arc") },
+];
 ---
 
 <section id="qori" class="py-24 bg-cream-sand/50">
@@ -480,6 +495,68 @@ const partners = [
             class="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500"
             loading="lazy"
           />
+        </div>
+      </div>
+    </div>
+
+    <!-- From the Andes to Paris Gallery -->
+    <div
+      class="mt-12 p-8 sm:p-10 rounded-3xl bg-white border border-stone-200 shadow-sm"
+    >
+      <div class="max-w-3xl mb-8 space-y-2">
+        <span
+          class="text-xs uppercase tracking-[0.25em] font-bold text-gold-dark"
+        >
+          {t("qori.journey.tag")}
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-serif font-bold text-balbux-deep">
+          {t("qori.journey.title")}
+        </h3>
+        <div class="h-1 w-14 bg-gold-badge rounded-full"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-2">
+          <p
+            class="text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-stone/80 mb-3"
+          >
+            {t("qori.journey.origin")}
+          </p>
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            {
+              originPhotos.map((photo) => (
+                <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 bg-stone-100 group">
+                  <img
+                    src={photo.img}
+                    alt={photo.alt}
+                    class={`w-full aspect-[3/4] object-cover ${photo.position ?? ""} group-hover:scale-105 transition-transform duration-500`}
+                    loading="lazy"
+                  />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="lg:col-span-3">
+          <p
+            class="text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-stone/80 mb-3"
+          >
+            {t("qori.journey.europe")}
+          </p>
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            {
+              parisPhotos.map((photo) => (
+                <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 bg-stone-100 group">
+                  <img
+                    src={photo.img}
+                    alt={photo.alt}
+                    class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+              ))
+            }
+          </div>
         </div>
       </div>
     </div>
