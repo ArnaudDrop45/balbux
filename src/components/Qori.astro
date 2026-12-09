@@ -5,12 +5,16 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const badges = [
-  // Temporairement masqué
-  // {
-  //   img: "/images/logo-bio.webp",
-  //   title: t("qori.badge.bio"),
-  //   desc: t("qori.badge.bio.desc"),
-  // },
+  {
+    img: "/images/logo-bio.webp",
+    title: t("qori.badge.bio"),
+    desc: t("qori.badge.bio.desc"),
+  },
+  {
+    img: "/images/logo-quinoa-75.webp",
+    title: t("qori.badge.quinoa"),
+    desc: t("qori.badge.quinoa.desc"),
+  },
   {
     img: "/images/logo-gluten-free.webp",
     title: t("qori.badge.glutenfree"),
@@ -42,10 +46,29 @@ const badges = [
     desc: t("qori.badge.iron.desc"),
   },
   {
+    img: "/images/logo-phosphore-magnesium.webp",
+    title: t("qori.badge.minerals"),
+    desc: t("qori.badge.minerals.desc"),
+  },
+  {
     img: "/images/logo-vitamins.webp",
     title: t("qori.badge.vitamins"),
     desc: t("qori.badge.vitamins.desc"),
   },
+];
+
+const certifications = [
+  { img: "/images/logo-eu-bio.webp", alt: "EU Organic · PE-BIO-140" },
+  { img: "/images/logo-usda-organic.webp", alt: "USDA Organic" },
+  { img: "/images/logo-organico-peru.webp", alt: "Orgánico Perú" },
+  { img: "/images/logo-eurocert.webp", alt: "Eurocert" },
+  { img: "/images/logo-fsc.webp", alt: "FSC" },
+];
+
+const partners = [
+  { img: "/images/logo-expoalimentaria.webp", alt: "Expoalimentaria" },
+  { img: "/images/logo-proandes.webp", alt: "PROAndes" },
+  { img: "/images/logo-ayacucho.webp", alt: "Ayacucho" },
 ];
 ---
 
@@ -107,7 +130,7 @@ const badges = [
         </span>
       </div>
       <div
-        class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4"
+        class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4"
       >
         {
           badges.map((badge) => (
@@ -129,6 +152,50 @@ const badges = [
             </div>
           ))
         }
+      </div>
+
+      <!-- Official Labels & Partners -->
+      <div
+        class="mt-8 pt-8 border-t border-stone-200/80 grid lg:grid-cols-[3fr_2fr] gap-8 lg:gap-10"
+      >
+        <div class="text-center">
+          <p
+            class="text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-stone/80 mb-4"
+          >
+            {t("qori.certifications.title")}
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+            {
+              certifications.map((logo) => (
+                <img
+                  src={logo.img}
+                  alt={logo.alt}
+                  class="h-12 sm:h-14 w-auto object-contain"
+                  loading="lazy"
+                />
+              ))
+            }
+          </div>
+        </div>
+        <div class="text-center lg:border-l lg:border-stone-200/80 lg:pl-10">
+          <p
+            class="text-[11px] uppercase tracking-[0.2em] font-semibold text-slate-stone/80 mb-4"
+          >
+            {t("qori.partners.title")}
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+            {
+              partners.map((logo) => (
+                <img
+                  src={logo.img}
+                  alt={logo.alt}
+                  class="h-12 sm:h-14 w-auto object-contain"
+                  loading="lazy"
+                />
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
 
