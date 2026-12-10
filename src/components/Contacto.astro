@@ -82,37 +82,9 @@ const t = useTranslations(lang);
       </div>
     </div>
 
-    <!-- Content Grid: 2 balanced columns -->
-    <div
-      class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start max-w-6xl mx-auto"
-    >
-      <!-- Left Column: Legal Details -->
-      <div class="lg:col-span-6 space-y-6">
-        <!-- Headquarters Details -->
-        <div
-          class="p-6 rounded-3xl bg-cream-sand/60 border border-stone-200 space-y-3 text-xs text-slate-stone shadow-xs"
-        >
-          <p class="font-bold text-sm text-balbux-deep">
-            {t("contact.legal.title")}
-          </p>
-          <p class="flex items-center gap-2">
-            <span>📍</span>
-            <span>{t("contact.legal.address")}</span>
-          </p>
-          <p class="flex items-center gap-2 font-medium text-balbux-deep">
-            <span>🌐</span>
-            <a
-              href="https://www.balbux.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:underline">www.balbux.com</a
-            >
-          </p>
-        </div>
-      </div>
-
-      <!-- Right Column: Direct Contacts -->
-      <div class="lg:col-span-6 space-y-6">
+    <!-- Direct Contacts -->
+    <div class="max-w-3xl mx-auto">
+      <div class="space-y-6">
         <div
           class="p-8 rounded-3xl bg-cream-sand/40 border border-stone-200 shadow-sm space-y-6"
         >
@@ -175,14 +147,6 @@ const t = useTranslations(lang);
                 </a>
               </div>
             </div>
-          </div>
-
-          <!-- Direct response commitment -->
-          <div
-            class="pt-4 border-t border-stone-200/80 flex items-center gap-3 text-xs text-slate-stone"
-          >
-            <span class="w-2 h-2 rounded-full bg-balbux-accent"></span>
-            <span>{t("contact.sla")}</span>
           </div>
         </div>
       </div>

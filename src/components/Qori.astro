@@ -6,11 +6,6 @@ const t = useTranslations(lang);
 
 const badges = [
   {
-    img: "/images/logo-bio.webp",
-    title: t("qori.badge.bio"),
-    desc: t("qori.badge.bio.desc"),
-  },
-  {
     img: "/images/logo-quinoa-75.webp",
     title: t("qori.badge.quinoa"),
     desc: t("qori.badge.quinoa.desc"),
@@ -50,19 +45,15 @@ const badges = [
     title: t("qori.badge.minerals"),
     desc: t("qori.badge.minerals.desc"),
   },
-  {
-    img: "/images/logo-vitamins.webp",
-    title: t("qori.badge.vitamins"),
-    desc: t("qori.badge.vitamins.desc"),
-  },
 ];
 
 const certifications = [
-  { img: "/images/logo-eu-bio.webp", alt: "EU Organic · PE-BIO-140" },
+  { img: "/images/logo-ab-eu-bio.webp", alt: "AB · Agriculture Biologique · EU Organic" },
   { img: "/images/logo-usda-organic.webp", alt: "USDA Organic" },
   { img: "/images/logo-organico-peru.webp", alt: "Orgánico Perú" },
   { img: "/images/logo-eurocert.webp", alt: "Eurocert" },
   { img: "/images/logo-fsc.webp", alt: "FSC" },
+  { img: "/images/logo-certipaq.webp", alt: "Certifié par Certipaq" },
 ];
 
 const partners = [
@@ -145,7 +136,7 @@ const parisPhotos = [
         </span>
       </div>
       <div
-        class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4"
+        class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto"
       >
         {
           badges.map((badge) => (
@@ -504,11 +495,6 @@ const parisPhotos = [
       class="mt-12 p-8 sm:p-10 rounded-3xl bg-white border border-stone-200 shadow-sm"
     >
       <div class="max-w-3xl mb-8 space-y-2">
-        <span
-          class="text-xs uppercase tracking-[0.25em] font-bold text-gold-dark"
-        >
-          {t("qori.journey.tag")}
-        </span>
         <h3 class="text-2xl sm:text-3xl font-serif font-bold text-balbux-deep">
           {t("qori.journey.title")}
         </h3>
@@ -559,6 +545,7 @@ const parisPhotos = [
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- QŌRI Manifesto Diptych Banner -->

@@ -11,6 +11,7 @@ interface Props {
 	image?: string;
 	canonicalURL?: string;
 	lang?: Lang;
+	hreflang?: boolean;
 }
 
 const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
@@ -21,6 +22,7 @@ const {
 	description = t('meta.description'),
 	image = '/images/default-og.png',
 	canonicalURL = Astro.url.href,
+	hreflang = true,
 } = Astro.props;
 
 const origin = Astro.site ? Astro.site.origin : Astro.url.origin;
@@ -121,10 +123,14 @@ const schema = {
 
 		<!-- Canonical URL & Hreflang Alternates -->
 		<link rel="canonical" href={canonicalURL} />
-		<link rel="alternate" hreflang="fr" href={`${origin}/`} />
-		<link rel="alternate" hreflang="es" href={`${origin}/es/`} />
-		<link rel="alternate" hreflang="en" href={`${origin}/en/`} />
-		<link rel="alternate" hreflang="x-default" href={`${origin}/`} />
+		{hreflang && (
+			<>
+				<link rel="alternate" hreflang="fr" href={`${origin}/`} />
+				<link rel="alternate" hreflang="es" href={`${origin}/es/`} />
+				<link rel="alternate" hreflang="en" href={`${origin}/en/`} />
+				<link rel="alternate" hreflang="x-default" href={`${origin}/`} />
+			</>
+		)}
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />

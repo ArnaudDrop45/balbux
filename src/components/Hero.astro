@@ -35,10 +35,10 @@ const t = useTranslations(lang);
           {t("hero.badge")}
         </p>
         <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-balbux-deep tracking-tight leading-[1.12]"
+          class="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold text-balbux-deep tracking-tight leading-[1.05]"
         >
           {t("hero.claim.title")}<br />
-          <span class="text-balbux-accent italic"
+          <span class="text-balbux-accent"
             >{t("hero.claim.subtitle")}</span
           >
         </h1>
@@ -60,46 +60,6 @@ const t = useTranslations(lang);
             <p class="text-xs text-slate-stone">{t("hero.metric2.label")}</p>
           </div>
         </div>
-
-        <!-- Scope: Models & Distribution Channels -->
-        <div class="pt-4 border-t border-stone-200/60 max-w-xl space-y-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            {
-              ["B2B", "B2C", "B2B2C", "B2B2B"].map((item) => (
-                <span class="px-2.5 py-0.5 rounded-md bg-cream-sand text-balbux-deep font-bold text-xs tracking-wider border border-stone-200 font-mono shadow-2xs">
-                  {item}
-                </span>
-              ))
-            }
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span
-              class="px-2 py-0.5 rounded-md bg-balbux-soft/70 text-balbux-deep font-medium border border-balbux-forest/15"
-            >
-              Marketplace
-            </span>
-            <span
-              class="px-2 py-0.5 rounded-md bg-balbux-soft/70 text-balbux-deep font-medium border border-balbux-forest/15"
-            >
-              Retail
-            </span>
-            <span
-              class="px-2 py-0.5 rounded-md bg-balbux-soft/70 text-balbux-deep font-medium border border-balbux-forest/15"
-            >
-              Wholesale
-            </span>
-            <span
-              class="px-2 py-0.5 rounded-md bg-balbux-soft/70 text-balbux-deep font-medium border border-balbux-forest/15"
-            >
-              Omnichannel
-            </span>
-            <span
-              class="px-2 py-0.5 rounded-md bg-balbux-accent/10 text-balbux-accent font-semibold border border-balbux-accent/25"
-            >
-              {lang === "es" ? "Sell-in y Sell-out" : "Sell-in & Sell-out"}
-            </span>
-          </div>
-        </div>
       </div>
 
       <!-- Right Hero Visual Card -->
@@ -118,14 +78,10 @@ const t = useTranslations(lang);
             <div
               class="p-6 bg-gradient-to-br from-balbux-deep to-balbux-forest text-white"
             >
-              <div class="flex items-center justify-between mb-3">
+              <div class="mb-3">
                 <span
                   class="text-xs uppercase tracking-widest text-gold-badge font-semibold"
                   >{t("hero.card.badge")}</span
-                >
-                <span
-                  class="text-[11px] px-2 py-0.5 rounded bg-white/10 font-mono"
-                  >{t("hero.card.stamp")}</span
                 >
               </div>
               <h3 class="text-xl font-serif font-bold">
@@ -184,15 +140,6 @@ const t = useTranslations(lang);
                     {t("hero.card.step3.desc")}
                   </p>
                 </div>
-              </div>
-
-              <!-- Card footer badge -->
-              <div class="pt-3 border-t border-stone-200 text-center">
-                <p
-                  class="text-[11px] font-semibold tracking-wider uppercase text-balbux-emerald"
-                >
-                  {t("hero.card.footer")}
-                </p>
               </div>
             </div>
           </div>

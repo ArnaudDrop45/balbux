@@ -1,0 +1,48 @@
+---
+import Layout from './Layout.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	updated: string;
+}
+
+const { title, description, updated } = Astro.props;
+---
+
+<Layout lang="fr" title={`${title} | BalBux`} description={description} hreflang={false}>
+	<header class="w-full border-b border-stone-200/70 bg-cream-sand/80 backdrop-blur-md sticky top-0 z-50">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+			<a href="/" class="flex items-center group">
+				<img
+					src="/images/logo-balbux.webp"
+					alt="BalBux - Scaling Brands in Europe"
+					class="h-11 sm:h-12 w-auto object-contain rounded-xl shadow-xs group-hover:opacity-95 transition-opacity duration-200"
+				/>
+			</a>
+			<a href="/" class="text-xs uppercase tracking-wider font-semibold text-slate-stone hover:text-balbux-deep transition-colors duration-200">
+				← Retour au site
+			</a>
+		</div>
+	</header>
+
+	<main class="flex-grow py-16 sm:py-20">
+		<article
+			class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-sm sm:text-base text-slate-stone leading-relaxed
+				[&_h2]:text-xl [&_h2]:sm:text-2xl [&_h2]:font-serif [&_h2]:font-bold [&_h2]:text-balbux-deep [&_h2]:mt-12 [&_h2]:mb-4
+				[&_h3]:text-base [&_h3]:font-bold [&_h3]:text-balbux-deep [&_h3]:mt-6 [&_h3]:mb-2
+				[&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1.5
+				[&_a]:text-balbux-accent [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-balbux-deep
+				[&_strong]:text-balbux-deep [&_strong]:font-semibold"
+		>
+			<span class="text-xs uppercase tracking-[0.25em] font-bold text-gold-dark">BalBux</span>
+			<h1 class="mt-2 text-3xl sm:text-4xl font-serif font-bold text-balbux-deep">{title}</h1>
+			<div class="h-1 w-14 bg-gold-badge rounded-full mt-4 mb-4"></div>
+			<p class="text-xs text-slate-stone/80">Dernière mise à jour : {updated}</p>
+			<slot />
+		</article>
+	</main>
+
+	<Footer />
+</Layout>
